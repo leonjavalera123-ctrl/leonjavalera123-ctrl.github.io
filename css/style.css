@@ -407,7 +407,26 @@ p { margin: 0 0 var(--space-4); }
 .project-links a { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; font-size: var(--step--1); text-decoration: none; }
 .project-links a:hover { text-decoration: underline; }
 
-@media (max-width: 860px) { .projects { grid-template-columns: minmax(0, 1fr); } }
+/* The lead project spans the full row, image beside the text. */
+.project-card.is-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+.project-card.is-featured .project-media {
+  aspect-ratio: auto;
+  min-height: 100%;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+.project-card.is-featured .project-body { justify-content: center; padding: var(--space-6) var(--space-7); }
+
+@media (max-width: 860px) {
+  .projects { grid-template-columns: minmax(0, 1fr); }
+  .project-card.is-featured { grid-template-columns: minmax(0, 1fr); }
+  .project-card.is-featured .project-media { aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
+  .project-card.is-featured .project-body { padding: var(--space-5) var(--space-6) var(--space-6); }
+}
 
 /* --- compact list (other projects) -------------------------------------------- */
 
